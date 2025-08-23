@@ -91,12 +91,13 @@ Este documento resume los frameworks, ambientes y herramientas seleccionadas par
 
 ```mermaid
 flowchart LR
-  A[Usuarios Web/Móvil] -->|HTTPS (GoDaddy DNS)| B[Nginx / Load Balancer]
-  B --> C[Angular (Static: Nginx o Cloud Storage+CDN)]
-  B --> D[Cloud Run - NestJS API]
-  D --> E[(Cloud SQL - PostgreSQL)]
-  D <-->|Eventos| F[Pub/Sub]
-  D --> G[Cloud Logging/Monitoring]
-  subgraph Local Dev
-    H[Docker Compose: Nginx, API, workers]
+  A[Usuarios Web y Movil] --> B[DNS/HTTPS Gateway]
+  B --> C["Angular Frontend"]
+  B --> D["Cloud Run - NestJS API"]
+  D --> E[("Cloud SQL - PostgreSQL")]
+  D --> F["Pub/Sub"]
+  D --> G["Cloud Logging & Monitoring"]
+
+  subgraph Local_Dev ["Local Dev"]
+    H["Docker Compose: Nginx, API, Workers"]
   end
