@@ -34,7 +34,6 @@ Este documento resume los frameworks, ambientes y herramientas seleccionadas par
 | Entorno | Objetivo | Deploy | Datos |
 |---------|----------|--------|-------|
 | **Dev** | Desarrollo diario, integración temprana | Cloud Run + Cloud SQL (instancia pequeña) | Datos sintéticos |
-| **Stage/UAT** | Validación negocio y performance | Cloud Run (stage), Cloud SQL HA, Pub/Sub | Datos enmascarados |
 | **Prod** | Operación 24/7 | Cloud Run (multi-región), Cloud SQL HA, Pub/Sub | Datos reales + backups |
 
 **Notas clave:**
