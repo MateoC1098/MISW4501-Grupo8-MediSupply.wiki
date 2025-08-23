@@ -101,3 +101,13 @@ flowchart LR
   subgraph Local_Dev ["Local Dev"]
     H["Docker Compose: Nginx, API, Workers"]
   end
+
+## 8. Riesgos y Mitigaciones
+
+Cold starts: configurar min instances en Cloud Run.
+
+Picos de tráfico: balanceados con Pub/Sub + autoescalado Cloud Run.
+
+TLS/renovación: automatizado con Let’s Encrypt o certificados GCP.
+
+Conexiones DB: usar pooling y retries; monitorear límites.
