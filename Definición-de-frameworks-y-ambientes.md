@@ -29,7 +29,7 @@ Este documento resume los frameworks, ambientes y herramientas seleccionadas par
 
 ---
 
-## 2. Environments & Topology
+## 2. Ambientes de Desarrollo
 
 | Entorno | Objetivo | Deploy | Datos |
 |---------|----------|--------|-------|
