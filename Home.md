@@ -9,3 +9,6 @@
 * [Documento de estrategia de pruebas](https://uniandes-my.sharepoint.com/:w:/g/personal/m_caceresa23_uniandes_edu_co/EUQqi048-PRLpRy0hL7ykrEBdafWjbrZYoXI4Wiij8t24w?e=JbIcos)
 * [Visión de arquitectura](https://uniandes-my.sharepoint.com/:p:/g/personal/m_caceresa23_uniandes_edu_co/EXb2HKCs691Ov__uar7RDUwBk3FhGLZqCEN-bPUVD7Moxg?e=olASlx)
 * [Board proyecto actualizado]()
+
+## Semana 3
+* [Definición de frameworks y ambientes]()
