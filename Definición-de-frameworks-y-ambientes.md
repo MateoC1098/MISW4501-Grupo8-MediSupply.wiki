@@ -101,6 +101,7 @@ flowchart LR
   subgraph Local_Dev ["Local Dev"]
     H["Docker Compose: Nginx, API, Workers"]
   end
+```
 
 ## 8. Riesgos y Mitigaciones
 
