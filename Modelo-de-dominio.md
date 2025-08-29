@@ -1,1 +1,2 @@
-![My diagram](https://github.com/user-attachments/assets/18749e50-5c8e-4eb8-9589-7d958876e996)
+
+![Modelo de dominio](https://github.com/user-attachments/assets/4e0010ae-095d-4d55-9484-c57e97f0562c)
