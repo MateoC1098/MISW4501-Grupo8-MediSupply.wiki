@@ -1,2 +1,1 @@
-
-![Modelo de dominio](https://github.com/user-attachments/assets/4e0010ae-095d-4d55-9484-c57e97f0562c)
+<img width="1838" height="978" alt="image" src="https://github.com/user-attachments/assets/37503711-4e02-4292-9637-11925a9fb4e4" />
