@@ -1,1 +1,2 @@
-![componentes](https://github.com/user-attachments/assets/52761808-13b6-46d5-88a5-93fbfa12a4fd)
+
+![componentes_proyecto-Modelo de Componentes drawio](https://github.com/user-attachments/assets/32d47f8e-1387-4c9e-85db-ef7d0a57e8fa)
