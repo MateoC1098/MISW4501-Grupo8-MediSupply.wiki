@@ -1,1 +1,2 @@
-![Untitled diagram _ Mermaid Chart-2025-08-29-211825](https://github.com/user-attachments/assets/ef685b45-bf7e-4807-a29c-4e14e87c9bdf)
+
+![Modelo de dominio (2)](https://github.com/user-attachments/assets/01c4b33c-b109-4c6c-b0d0-08ea4ed0a8b6)
