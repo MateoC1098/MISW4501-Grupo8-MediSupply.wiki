@@ -287,6 +287,9 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 
 # Modelo de componentes
+
+<img width="1888" height="1560" alt="diagrama_componentes_final" src="https://github.com/user-attachments/assets/fadffb4f-b1d3-48d0-9732-32c10c917cd9" />
+
 ## 1. Contexto de solución
 - **Clientes:** App móvil (Java) y Portal Web (Angular) consumen servicios a través del **API Gateway**.
 - **Backend:** Microservicios de **Autenticación**, **Perfiles**, **Inventarios**, **Ventas** (orquestador) y **Pedidos** (gestor de orden).
