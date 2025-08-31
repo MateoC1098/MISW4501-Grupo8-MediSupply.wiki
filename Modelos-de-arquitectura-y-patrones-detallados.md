@@ -371,7 +371,7 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Modelo de despliegue
 
-## Detalle de la arquitectura
+# Detalle de la arquitectura
 
 ### 1. Latencia
 La latencia en MediSupply se gestiona mediante el uso de caché en los componentes críticos (Inventario y Pedidos) y el desacoplamiento de operaciones pesadas a través de colas de mensajería. Estas decisiones buscan cumplir de manera explícita con las historias de arquitectura MISW-86, MISW-93 y MISW-116, garantizando tiempos de respuesta adecuados para clientes y vendedores en operaciones sensibles.
