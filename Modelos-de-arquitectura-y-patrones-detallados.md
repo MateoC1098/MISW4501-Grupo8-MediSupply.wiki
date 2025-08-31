@@ -287,7 +287,84 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 
 # Modelo de componentes
+## 1. Contexto de solución (resumen)
+- **Clientes:** App móvil (Java) y Portal Web (Angular) consumen servicios a través del **API Gateway**.
+- **Backend:** Microservicios de **Autenticación**, **Perfiles**, **Inventarios**, **Ventas** (orquestador) y **Pedidos** (gestor de orden).
+- **Mensajería:** **Google Pub/Sub** como bus de eventos/colas; **DLQ** para mensajes no procesados.
+- **Integraciones externas:** Sistemas **Regulatorio**, **Contable/Bancario** y **Geolocalización**.
 
+## 2. Vista de componentes (trazabilidad)
+- **API Gateway:** `APIGW`, con módulos `Rate Limit (RATE)`, `Auth Filter (AUTHF)` y `Routing (ROUT)`.
+- **Autenticación (MS):** `Autenticación (AUTH_AUTH)`, `Roles (AUTH_ROLES)`.
+- **Perfiles (MS):** `Gestionar clientes (PERF_GCLI)`, `Gestionar colaboradores (PERF_GCOL)`, `Gestionar perfiles (PERF_GPERF)`.
+- **Inventarios (MS):** `Proveedor (INV_PROV)`, `Producto (INV_PROD)`, `Inventario (INV_INV)`, `Bodega (INV_BOD)`, `Gestor inventario (INV_MGR)`, `Adaptador cache (INV_CACHE)`.
+- **Ventas (MS):** `Orquestador pedido (SALES_ORQ)`, `Outbox (SALES_OUT)`.
+- **Pedidos (MS):** `Gestor orden (PED_MGR)`, `Orden (PED_ORD)`, `Entrega (PED_ENT)`, `Rutas (PED_RUT)`, `Adaptador cache (PED_CACHE)`.
+- **Mensajería:** `Cola de Mensajes (MSGQ)` con `DLQ`.
+- **Sistemas externos:** `EXT_REG`, `EXT_ACC`, `EXT_GEO`.
+
+## 3. Patrones
+### 4.1 API Gateway
+- **Intención:** Punto único de entrada para control de acceso, protección de capacidad y enrutamiento.
+- **Implementación visible:** Paquete “API Gateway” con `APIGW`, `RATE`, `AUTHF`, `ROUT`.
+- **Responsabilidades:** Validación de tokens y roles (Auth Filter), limitación de peticiones (Rate Limit) y ruteo a microservicios (Routing).
+
+### 3.2 Microservicios
+- **Intención:** Aislar capacidades de negocio en servicios independientes con módulos internos.
+- **Implementación visible:** Paquetes “Autenticación (MS)”, “Perfiles (MS)”, “Inventarios (MS)”, “Ventas (MS)”, “Pedidos (MS)” y sus componentes.
+
+### 3.3 Orquestador de microservicios
+- **Intención:** Coordinar el flujo de un pedido a través de múltiples servicios.
+- **Implementación visible:** `Orquestador pedido` en **Ventas**.
+- **Notas:** La coordinación se refleja además por la interacción con **Inventarios**/**Perfiles** y la activación de **Pedidos** vía Pub/Sub.
+
+### 3.4 Event-Driven con Google Pub/Sub
+- **Intención:** Desacoplar productor/consumidor y soportar picos de tráfico.
+- **Implementación visible:** `Cola de Mensajes` y `DLQ`; origen de eventos desde **Ventas** hacia **Pedidos** (p. ej., *CrearOrden*).
+
+### 3.5 Outbox
+- **Intención:** Publicación confiable de eventos, evitando pérdidas entre la operación local y la emisión del evento.
+- **Implementación visible:** `Outbox` en **Ventas**, de donde se publica a **Google Pub/Sub**.
+
+### 3.6 Integraciones con sistemas externos
+- **Intención:** Interoperabilidad con dominios no cubiertos (regulatorio, contable/bancario, geolocalización).
+- **Implementación visible:** Conexiones desde **Inventarios**/**Pedidos**/**Rutas** hacia `EXT_REG`, `EXT_ACC`, `EXT_GEO`.
+
+### 3.7 gRPC (tentativo)
+- **Intención:** Reducir latencia y overhead en llamadas internas críticas.
+- **Implementación visible:** Etiqueta en las relaciones **Ventas → Inventarios** (consulta/reserva stock).
+
+## 4. Tácticas
+### 4.1 Rate Limiting
+- **Objetivo:** Proteger contra abuso y controlar el consumo por cliente/app.
+- **Implementación visible:** `RATE` dentro del paquete **API Gateway**.
+
+### 4.2 Autenticación/Autorización en el borde
+- **Objetivo:** Rechazar temprano solicitudes no autorizadas, antes del enrutamiento.
+- **Implementación visible:** `AUTHF` (Auth Filter) → `AUTH_AUTH` / `AUTH_ROLES`.
+
+### 4.3 Uso de colas (Google Pub/Sub)
+- **Objetivo:** Desacoplar, balancear carga y permitir reintentos controlados.
+- **Implementación visible:** `MSGQ` (Pub/Sub) activando **Pedidos**; `DLQ` para mensajes fallidos.
+
+### 4.4 Outbox en origen de eventos
+- **Objetivo:** Garantizar la emisión de eventos de negocio desde **Ventas**.
+- **Implementación visible:** `SALES_OUT` → `MSGQ`.
+
+### 4.5 Cache de lecturas
+- **Objetivo:** Reducir latencia y aliviar carga en operaciones de alta frecuencia.
+- **Implementación visible:** `INV_CACHE` en **Inventarios** y `PED_CACHE` en **Pedidos**.
+
+### 4.6 gRPC tentativo entre servicios
+- **Objetivo:** Mejorar latencia en interacciones clave.
+- **Implementación visible:** Relación etiquetada entre **Ventas** y **Inventarios**.
+
+## 5. Implicaciones de diseño 
+- **Consistencia eventual:** La activación de **Pedidos** por eventos implica aceptar consistencia eventual entre Ventas/Inventarios/Pedidos.
+- **Idempotencia de consumidores:** Los manejadores en **Pedidos** deben ser idempotentes frente a reintentos de Pub/Sub y DLQ.
+- **Contratos de eventos:** Requiere esquemas versionados para eventos de negocio (p. ej., `CrearOrden`).
+- **Políticas de reintentos:** Deben definirse backoff y límites de reentrega para Pub/Sub y DLQ.
+- **Seguridad perimetral:** La validación en **API Gateway** unifica políticas de acceso.
 
 
 # Modelo de despliegue
