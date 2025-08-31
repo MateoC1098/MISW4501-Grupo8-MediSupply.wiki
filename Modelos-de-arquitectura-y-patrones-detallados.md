@@ -1,3 +1,68 @@
+# Modelo de contexto
+
+```mermaid
+flowchart TB
+  %% ===== Estilos =====
+  classDef box fill:#f9f9ff,stroke:#335,stroke-width:1px,color:#111;
+  classDef ext fill:#eef7ff,stroke:#1c6dd0,color:#0b3d91;
+  classDef actor fill:#fff,stroke:#777,stroke-dasharray: 3 2;
+  classDef bus fill:#f5f0ff,stroke:#6c71c4,color:#333;
+  classDef note fill:#fff,stroke:#bbb,stroke-dasharray: 5 3,color:#333;
+
+  %% ===== Actores =====
+  subgraph ACTORES[Actores]
+    Cliente[Cliente]:::actor
+    Fuerza[Fuerza de Ventas]:::actor
+    Trabajador[Backoffice]:::actor
+  end
+
+  %% ===== Sistema MediSupply =====
+  subgraph MEDISUPPLY[Sistema MediSupply]
+    APIGW[API Gateway]:::box
+    subgraph CORE[Servicios de Negocio - Cloud Run]
+      Auth[Autenticación]:::box
+      Profiles[Perfiles]:::box
+      Sales[Ventas - Orquestador]:::box
+      Orders[Pedidos]:::box
+      Inventory[Inventarios]:::box
+    end
+    EventBus[Mensajería — Google Pub/Sub]:::bus
+  end
+
+  %% ===== Sistemas externos =====
+  subgraph EXTERNOS[Sistemas Externos]
+    Reg[Regulatorio]:::ext
+    Acc[Contable y Bancario]:::ext
+    Geo[Geolocalización]:::ext
+  end
+
+  %% ===== Relaciones de actores =====
+  Cliente -->|Consulta pedidos / entregas| APIGW
+  Fuerza -->|Registra visitas / pedidos| APIGW
+  Trabajador -->|Gestiona pedidos| APIGW
+
+  %% ===== Flujo interno =====
+  APIGW --> Auth
+  APIGW --> Profiles
+  APIGW --> Sales
+  APIGW --> Orders
+  APIGW --> Inventory
+
+  Sales -- Publica eventos --> EventBus
+  EventBus -- Activa procesos asíncronos --> Orders
+  EventBus -- Actualizaciones de dominio --> Inventory
+
+  %% ===== Integraciones externas =====
+  Inventory -->|Reportes| Reg
+  Orders -->|Liquidación / Conciliación| Acc
+  Orders -->|Cálculo de rutas| Geo
+
+  %% ===== Nota de despliegue =====
+  NoteGCP[Despliegue en GCP  Cloud Run - servicios - Cloud Load Balancing   Pub/Sub - mensajería]:::note
+  APIGW -. Referencia .- NoteGCP
+```
+<imgalt="image" src="https://github.com/user-attachments/assets/82c0b8ab-f9a9-4b2a-b13f-e1111e269bf3" />
+
 
 ***
 # Modelo de dominio
