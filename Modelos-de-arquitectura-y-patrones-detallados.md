@@ -288,32 +288,97 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Modelo de componentes
 
-```mermaid
+```plantuml
+@startuml
+title Sistema de Pedidos — Diagrama de Componentes (PlantUML)
 
-C4Component
-title Sistema de Pedidos — Diagrama de Componentes
-Person(user, "Cliente", "Realiza pedidos desde la web")
+actor "Cliente" as User
 
-Container_Boundary(web, "App Web (Angular)") {
-  Component(ui, "UI", "Angular", "Interfaz y enrutamiento")
-  Component(authSdk, "Auth SDK", "OIDC", "Manejo de sesión y tokens")
+[API Gateway] as APIGW
+
+' ===== Microservicios (cada package = microservicio) =====
+package "Autenticación (MS)" as MS_AUTH {
+  [Autenticación] as AUTH_AUTH
+  [Roles] as AUTH_ROLES
 }
 
-Container_Boundary(api, "API Backend (NestJS)") {
-  Component(ctrl, "Controladores REST", "NestJS", "Endpoints HTTP/JSON")
-  Component(svc, "Servicios de Dominio", "TypeScript", "Reglas de negocio")
-  Component(repo, "Repositorio", "TypeORM", "Acceso a datos")
+package "Perfiles (MS)" as MS_PERF {
+  [Gestionar perfiles] as PERF_GPERF
+  [Gestionar clientes] as PERF_GCLI
+  [Gestionar colaboradores] as PERF_GCOL
 }
 
-ContainerDb(db, "PostgreSQL", "DB transaccional")
-System_Ext(pay, "Pasarela de pago", "Externa")
+package "Inventarios (MS)" as MS_INV {
+  [Proveedor] as INV_PROV
+  [Producto] as INV_PROD
+  [Adaptador cache] as INV_CACHE
+  [Inventario] as INV_INV
+  [Bodega] as INV_BOD
+  [Gestor inventario] as INV_MGR
+}
 
-Rel(user, ui, "Usa")
-Rel(ui, ctrl, "HTTP/JSON")
-Rel(ctrl, svc, "Invoca")
-Rel(svc, repo, "CRUD")
-Rel(repo, db, "SQL")
-Rel(svc, pay, "Cobros", "HTTPS")
+package "Pedidos (MS)" as MS_PED {
+  [Gestor orden] as PED_MGR
+  [Orden] as PED_ORD
+  [Adaptador cache] as PED_CACHE
+  [Entrega] as PED_ENT
+  [Rutas] as PED_RUT
+}
+
+package "Ventas (MS)" as MS_SALES {
+  [Orquestador pedido] as SALES_ORQ
+}
+
+[Queue] as MSGQ
+
+package "Sistemas externos" as EXT {
+  [Sistema regulatorio] as EXT_REG
+  [Sistema contable y bancario] as EXT_ACC
+  [Sistema de geolocalización] as EXT_GEO
+}
+
+' ===== Relaciones =====
+User --> APIGW : Usa / HTTPS
+APIGW --> AUTH_AUTH : Autentica y verifica una petición
+AUTH_AUTH --> AUTH_ROLES : Consulta permisos
+
+' Rutas del gateway a microservicios
+APIGW --> PERF_GPERF : Enruta solicitudes de perfiles
+APIGW --> SALES_ORQ : Enruta solicitudes de ventas
+APIGW --> INV_MGR : Enruta solicitudes de inventarios
+APIGW --> PED_MGR : Enruta solicitudes de pedidos
+
+' Internas Perfiles
+PERF_GCLI --> PERF_GPERF : Sincroniza perfiles
+PERF_GCOL --> PERF_GPERF : Sincroniza perfiles
+
+' Internas Inventarios
+INV_PROV --> INV_PROD : Referencia proveedor
+INV_MGR --> INV_INV : Opera sobre inventario
+INV_MGR --> INV_BOD : Opera sobre bodegas
+INV_CACHE --> INV_INV : Lecturas en cache
+
+' Internas Pedidos
+PED_MGR --> PED_ORD : Crea / actualiza
+PED_MGR --> PED_ENT : Gestiona entrega
+PED_ENT --> PED_RUT : Planifica ruta
+PED_ORD --> PED_CACHE : Lecturas en cache
+
+' Ventas orquesta y activa la cola -> Pedidos
+SALES_ORQ --> MSGQ : Publica CrearOrden
+MSGQ --> PED_MGR : Desencadena procesamiento
+
+' Interacciones entre microservicios
+SALES_ORQ --> INV_INV : Consulta / reserva stock
+SALES_ORQ --> PERF_GCLI : Obtiene datos de cliente
+PED_MGR --> INV_INV : Ajusta stock tras despacho
+
+' Sistemas externos
+MS_INV --> EXT_REG : Reportes / cumplimiento
+MS_PED --> EXT_ACC : Liquidación / conciliación
+PED_RUT --> EXT_GEO : Cálculo / validación de rutas
+
+@enduml
 ```
 
 
