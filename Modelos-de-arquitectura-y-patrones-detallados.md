@@ -373,6 +373,63 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 <img alt="Diagramas-de-Despliegue-Semana4" src="https://github.com/user-attachments/assets/3a32df38-83d0-46ed-8be6-eab3915369ac" />
 
+
+El diagrama de despliegue se evidencia la arquitectura de **microservicios** y **event‑driven** definida en el diagrama de componentes, utilizando servicios nativos de **Google Cloud Platform (GCP)**:
+- **Entrada:** dominio público (GoDaddy) delegado a **Cloud DNS**; tráfico HTTP(S) por **Cloud Load Balancing** hacia **API Gateway** (Apigee).
+- **Cómputo:** microservicios en **Cloud Run** (Autenticación, Perfiles, Ventas, Pedidos, Inventario) con **autoscaling** y **mínimo de réplicas**.
+- **Mensajería:** **Google Pub/Sub** (TopicPedidos) para activar procesamiento asíncrono; **DLQ/retención** en **Cloud Storage**.
+- **Datos operacionales:** **Cloud SQL** (instancia primaria) con **réplica** en zona distinta (alta disponibilidad).
+- **Red y seguridad:** **VPC** dedicada, **subred** regional, **Firewall**, **Serverless VPC Access** para acceso privado de Cloud Run a Cloud SQL.
+- **Soporte operativo:** **Artifact Registry** para imágenes de contenedor, **Memorystore (Redis)** como caché, **Compute Engine** (web‑server/replica) detrás de **Cloud Load Balancing** para frontends.
+
+---
+
+## 2) Mapeo con la arquitectura de componentes
+| Dominio/Componente (lógico) | Implementación en despliegue (GCP) |
+|---|---|
+| API Gateway (rate‑limit, auth, routing) | **Apigee** detrás de **Cloud Load Balancing** |
+| Autenticación (MS) | **Cloud Run**: API Autenticación con acceso privado a Cloud SQL |
+| Perfiles (MS) | **Cloud Run**: API Perfiles |
+| Inventarios (MS) | **Cloud Run**: API Inventario + **Memorystore (Redis)** para caché |
+| Ventas (MS, Orquestador + Outbox) | **Cloud Run**: API Ventas publicando a **Pub/Sub (TopicPedidos)** |
+| Pedidos (MS, consumidor) | **Cloud Run**: API Pedidos suscrita a **Pub/Sub** |
+| Event store / DLQ | **Pub/Sub** + **Cloud Storage** para retención de mensajes fallidos |
+| Base de datos transaccional | **Cloud SQL** (primaria) + **réplica** en otra zona (HA) |
+| Acceso privado a datos | **Serverless VPC Access** + **Private IP** de Cloud SQL |
+| Frontends | **Compute Engine** (web‑server/replica) tras **Cloud Load Balancing**; apps móviles por Internet seguro |
+
+---
+
+## 3) Estilos, patrones y tácticas implementadas (visibles en el diagrama)
+
+### Estilos
+- **Microservicios en Cloud Run:** despliegue independiente por dominio con escalado automático y **mínimo de instancias** para evitar arranque en frío.
+- **Event‑driven:** **Ventas** publica eventos a **Google Pub/Sub**; **Pedidos** consume y procesa asíncronamente.
+
+### Patrones
+- **API Gateway:** **Apigee** aplica **autenticación/autorización**, **rate‑limit** y **enrutamiento** hacia los servicios de Cloud Run.
+- **Load Balancer global:** **Cloud Load Balancing** distribuye tráfico HTTP(S) y ofrece terminación TLS.
+- **Orquestador de microservicios (Sagas):** el servicio de **Ventas** coordina el flujo de pedido y emite eventos al bus (**Pub/Sub**).
+- **Outbox (en Ventas):** persistencia y publicación confiable al **tópico de Pub/Sub**.
+- **Cache per‑service:** **Memorystore (Redis)** acelera lecturas de **Inventario** (consulta de stock/catálogo).
+
+### Tácticas
+- **Réplicas mínimas / HA:**
+  - **Cloud Run:** configurar *min instances* por servicio crítico (Ventas, Pedidos, Inventario).
+  - **Cloud SQL:** **réplica** en zona alternativa (p. ej. `us‑east1‑a` / `us‑east1‑b`) y pruebas de failover.
+- **Uso de colas (Google Pub/Sub):** desacopla productor/consumidor y absorbe picos; **Pedidos** se suscribe a `TopicPedidos`.
+- **DLQ/retención de eventos:** **Cloud Storage** almacena mensajes no procesados para reproceso/auditoría.
+- **Rate‑limit en el borde:** reglas en **Apigee** protegen el backend y controlan consumo por cliente/app.
+- **Conectividad privada:** **Serverless VPC Access** + **Cloud SQL Private IP** minimizan exposición.
+- **Separación por VPC/Subred/Zona:** reduce blast‑radius y habilita **replicación multi‑zona**.
+
+---
+
+## 4) Seguridad y red
+- **DNS y dominio:** GoDaddy delega el dominio a **Cloud DNS** para resolución y cambios rápidos.  
+- **Perímetro de red:** **VPC** dedicada con **Firewall** y **subred** regional; **VPC Peering**/IPs externas gestionadas cuando aplica.  
+- **Acceso a BBDD:** administración mediante **bastion/gateway** en **Compute Engine** y acceso privado desde Cloud Run (sin exponer Cloud SQL a Internet).
+
 # Detalle de la arquitectura
 
 ## 1. Latencia
