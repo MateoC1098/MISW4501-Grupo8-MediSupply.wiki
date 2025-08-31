@@ -288,9 +288,7 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Modelo de componentes
 
-![[firstDiagram.png]]
-<details>
-
+<div hidden>
 ```
 @startuml firstDiagram
 
@@ -299,8 +297,9 @@ Bob -> Alice: Hi!
 		
 @enduml
 ```
+</div>
 
-</details>
+![](firstDiagram.svg)
 
 # Modelo de despliegue
 
