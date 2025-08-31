@@ -287,13 +287,13 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 
 # Modelo de componentes
-## 1. Contexto de solución (resumen)
+## 1. Contexto de solución
 - **Clientes:** App móvil (Java) y Portal Web (Angular) consumen servicios a través del **API Gateway**.
 - **Backend:** Microservicios de **Autenticación**, **Perfiles**, **Inventarios**, **Ventas** (orquestador) y **Pedidos** (gestor de orden).
 - **Mensajería:** **Google Pub/Sub** como bus de eventos/colas; **DLQ** para mensajes no procesados.
 - **Integraciones externas:** Sistemas **Regulatorio**, **Contable/Bancario** y **Geolocalización**.
 
-## 2. Vista de componentes (trazabilidad)
+## 2. Vista de componentes
 - **API Gateway:** `APIGW`, con módulos `Rate Limit`, `Auth Filter` y `Routing`.
 - **Autenticación (MS):** `Autenticación`, `Roles`.
 - **Perfiles (MS):** `Gestionar clientes`, `Gestionar colaboradores`, `Gestionar perfiles`.
