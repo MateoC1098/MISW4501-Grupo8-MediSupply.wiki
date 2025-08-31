@@ -1,7 +1,7 @@
 
 ***
 ### Modelo de dominio
-![Modelo de dominio (2)](https://github.com/user-attachments/assets/9a4e3cd9-b2fd-4707-ae7d-7a4ee3553faa)
+<!-- ![Modelo de dominio (2)](https://github.com/user-attachments/assets/9a4e3cd9-b2fd-4707-ae7d-7a4ee3553faa) -->
 ```mermaid
 classDiagram
     %% ===== Personas y cuentas =====
