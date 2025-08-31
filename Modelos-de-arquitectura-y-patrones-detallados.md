@@ -288,6 +288,34 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Modelo de componentes
 
+```mermaid
+
+C4Component
+title Sistema de Pedidos — Diagrama de Componentes
+Person(user, "Cliente", "Realiza pedidos desde la web")
+
+Container_Boundary(web, "App Web (Angular)") {
+  Component(ui, "UI", "Angular", "Interfaz y enrutamiento")
+  Component(authSdk, "Auth SDK", "OIDC", "Manejo de sesión y tokens")
+}
+
+Container_Boundary(api, "API Backend (NestJS)") {
+  Component(ctrl, "Controladores REST", "NestJS", "Endpoints HTTP/JSON")
+  Component(svc, "Servicios de Dominio", "TypeScript", "Reglas de negocio")
+  Component(repo, "Repositorio", "TypeORM", "Acceso a datos")
+}
+
+ContainerDb(db, "PostgreSQL", "DB transaccional")
+System_Ext(pay, "Pasarela de pago", "Externa")
+
+Rel(user, ui, "Usa")
+Rel(ui, ctrl, "HTTP/JSON")
+Rel(ctrl, svc, "Invoca")
+Rel(svc, repo, "CRUD")
+Rel(repo, db, "SQL")
+Rel(svc, pay, "Cobros", "HTTPS")
+```
+
 
 # Modelo de despliegue
 
