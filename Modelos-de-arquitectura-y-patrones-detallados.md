@@ -294,14 +294,13 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 - **Integraciones externas:** Sistemas **Regulatorio**, **Contable/Bancario** y **Geolocalización**.
 
 ## 2. Vista de componentes (trazabilidad)
-- **API Gateway:** `APIGW`, con módulos `Rate Limit (RATE)`, `Auth Filter (AUTHF)` y `Routing (ROUT)`.
-- **Autenticación (MS):** `Autenticación (AUTH_AUTH)`, `Roles (AUTH_ROLES)`.
-- **Perfiles (MS):** `Gestionar clientes (PERF_GCLI)`, `Gestionar colaboradores (PERF_GCOL)`, `Gestionar perfiles (PERF_GPERF)`.
-- **Inventarios (MS):** `Proveedor (INV_PROV)`, `Producto (INV_PROD)`, `Inventario (INV_INV)`, `Bodega (INV_BOD)`, `Gestor inventario (INV_MGR)`, `Adaptador cache (INV_CACHE)`.
-- **Ventas (MS):** `Orquestador pedido (SALES_ORQ)`, `Outbox (SALES_OUT)`.
-- **Pedidos (MS):** `Gestor orden (PED_MGR)`, `Orden (PED_ORD)`, `Entrega (PED_ENT)`, `Rutas (PED_RUT)`, `Adaptador cache (PED_CACHE)`.
-- **Mensajería:** `Cola de Mensajes (MSGQ)` con `DLQ`.
-- **Sistemas externos:** `EXT_REG`, `EXT_ACC`, `EXT_GEO`.
+- **API Gateway:** `APIGW`, con módulos `Rate Limit`, `Auth Filter` y `Routing`.
+- **Autenticación (MS):** `Autenticación`, `Roles`.
+- **Perfiles (MS):** `Gestionar clientes`, `Gestionar colaboradores`, `Gestionar perfiles`.
+- **Inventarios (MS):** `Proveedor`, `Producto`, `Inventario`, `Bodega`, `Gestor inventario`, `Adaptador cache`.
+- **Ventas (MS):** `Orquestador pedido`, `Outbox`.
+- **Pedidos (MS):** `Gestor orden`, `Orden`, `Entrega`, `Rutas`, `Adaptador cache`.
+- **Mensajería:** `Cola de Mensajes` con `DLQ`.
 
 ## 3. Patrones
 ### 4.1 API Gateway
