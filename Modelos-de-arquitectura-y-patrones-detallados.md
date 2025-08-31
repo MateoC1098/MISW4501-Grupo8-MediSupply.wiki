@@ -289,6 +289,7 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 # Modelo de componentes
 
 ```plantuml
+
 @startuml
 title Sistema de Pedidos — Diagrama de Componentes (PlantUML)
 
