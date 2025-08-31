@@ -206,3 +206,72 @@ classDiagram
     Entrega "0..*" -- "1" Ruta : sigue
     Ruta "0..*" -- "1" Vehiculo : usa
 ```
+
+## 1) Identidad & Acceso
+
+Entidades: Usuario, Rol, Permiso
+
+Usuario: credenciales básicas (email, passwordHash) y un atributo rol para resolver el 80/20 de autorización en la app.
+
+Rol: agrupador lógico de permisos (p. ej., Administrador, Vendedor, Auditor).
+
+Permiso: capacidad atómica (p. ej., inventario.leer, pedido.crear).
+Propósito: autenticar y autorizar acciones de forma simple y auditable.
+
+## 2) Auditoría (transversal)
+
+Entidad: Auditoria
+
+Registra “quién hizo qué, sobre qué y cuándo”, con estadoAntes/estadoDespues y timestamp.
+Propósito: trazabilidad de cambios relevantes (usuarios, roles, pedidos, inventario, etc.).
+
+## 3) Clientes & Ventas
+
+Entidades: Cliente, Direccion, Pedido, Vendedor, Visita
+
+Cliente: personas/organizaciones que compran; atributos de identificación (nombre, tipoInstitucion, pais).
+
+Direccion: modelo minimalista de ubicación del cliente (multi-sede), con datos postales y uso (Entrega/Facturación/Sede).
+
+Relaciones clave: un Cliente puede tener varias direcciones; un Pedido referencia una Direccion de entrega.
+
+Pedido: intención/orden de compra con fecha y estado (p. ej., Creado, Confirmado, EnPreparación, EnRuta, Entregado). Expone métodos para registrar entrega/devolución y consultar estado.
+
+Vendedor: fuerza comercial; puede planificar rutas de visitas, registrar visitas y levantar pedidos.
+
+Visita: interacción comercial con fecha y observaciones; puede derivar en un pedido (opcional).
+Propósito: capturar demanda, soportar multi-sede y habilitar el ciclo comercial desde la visita hasta el pedido.
+
+## 4) Catálogo & Inventario
+
+Entidades: Producto (abstracto), subtipos Medicamento, EquipoMedico, InsumoMedico, más CondicionAlmacenamiento, Proveedor, Bodega, Lote, Inventario
+
+Producto (abstracto): base común con sku, nombre, descripcion.
+
+Medicamento: añade formaFarmaceutica, concentracion, requiereCadenaFrio.
+
+EquipoMedico: marca, modelo, numeroSerie, garantiaMeses.
+
+InsumoMedico: material, medidaOTalla, esteril.
+
+Proveedor: múltiples proveedores pueden ofrecer múltiples productos (relación N..N).
+
+CondicionAlmacenamiento: normaliza requisitos ambientales; se reutiliza entre productos (p. ej., rangos de temperatura/humedad).
+
+Bodega: ubicación física de almacenamiento con capacidad.
+
+Lote: control por número y fechaVencimiento; soporta alertas y políticas FEFO.
+
+Inventario: existencias por Producto × Bodega, con cantidadDisponible, reservado, puntoReorden y ubicacionInterna; se vincula a Lote para disponibilidad por lote.
+Propósito: garantizar trazabilidad (por lote), condiciones de conservación (cadena de frío) y disponibilidad en tiempo real (disponible vs reservado).
+
+## 5) Logística
+
+Entidades: Entrega, Ruta, Vehiculo
+
+Entrega: instancia logística asociada 1:1 a Pedido, con estado, fechaEstimada y fechaEntrega.
+
+Ruta: planificación/seguimiento del trayecto; incluye coordenadas de inicio/fin e estado.
+
+Vehiculo: medio de transporte con placa, tipo, ubicacion y flag cadenaFrio para productos sensibles.
+Propósito: orquestar y monitorear el despacho hasta la entrega, respetando restricciones de cadena de frío cuando aplique.
