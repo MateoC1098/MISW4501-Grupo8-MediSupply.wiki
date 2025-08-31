@@ -303,7 +303,7 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 - **Mensajería:** `Cola de Mensajes` con `DLQ`.
 
 ## 3. Patrones
-### 4.1 API Gateway
+### 3.1 API Gateway
 - **Intención:** Punto único de entrada para control de acceso, protección de capacidad y enrutamiento.
 - **Implementación visible:** Paquete “API Gateway” con `APIGW`, `RATE`, `AUTHF`, `ROUT`.
 - **Responsabilidades:** Validación de tokens y roles (Auth Filter), limitación de peticiones (Rate Limit) y ruteo a microservicios (Routing).
