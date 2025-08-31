@@ -288,7 +288,8 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Modelo de componentes
 
-```plantuml
+<div hidden>
+```
 
 @startuml
 title Sistema de Pedidos — Diagrama de Componentes (PlantUML)
@@ -381,7 +382,8 @@ PED_RUT --> EXT_GEO : Cálculo / validación de rutas
 
 @enduml
 ```
-
+</div>
+![](firstDiagram.svg)
 
 # Modelo de despliegue
 
