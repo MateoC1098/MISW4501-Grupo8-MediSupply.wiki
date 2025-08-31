@@ -310,7 +310,7 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 ### 3.2 Microservicios
 - **Intención:** Aislar capacidades de negocio en servicios independientes con módulos internos.
-- **Implementación visible:** Paquetes “Autenticación (MS)”, “Perfiles (MS)”, “Inventarios (MS)”, “Ventas (MS)”, “Pedidos (MS)” y sus componentes.
+- **Implementación visible:** Paquetes `Autenticación (MS)`, `Perfiles (MS)`, `Inventarios (MS)`, `Ventas (MS)`, `Pedidos (MS)` y sus componentes.
 
 ### 3.3 Orquestador de microservicios
 - **Intención:** Coordinar el flujo de un pedido a través de múltiples servicios.
