@@ -371,6 +371,8 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Modelo de despliegue
 
+<img alt="Diagramas-de-Despliegue-Semana4" src="https://github.com/user-attachments/assets/3a32df38-83d0-46ed-8be6-eab3915369ac" />
+
 # Detalle de la arquitectura
 
 ## 1. Latencia
