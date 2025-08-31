@@ -502,6 +502,8 @@ El diagrama de despliegue se evidencia la arquitectura de **microservicios** y *
 
 # Detalle de la arquitectura
 
+La priorización de los escenarios de calidad se encuentra en el [Backlog de Arquitectua](https://uniandes-grupo-8-proyecto-final.atlassian.net/jira/software/projects/HA/boards/100/backlog), donde solo las historias con la prioridad mas alta serán tomadas en cuenta para el "scope" del diseño del sistema
+
 ## 1. Latencia
 La latencia en MediSupply se gestiona mediante el uso de caché en los componentes críticos (Inventario y Pedidos) y el desacoplamiento de operaciones pesadas a través de colas de mensajería. Estas decisiones buscan cumplir de manera explícita con las historias de arquitectura [HA-23](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-23), [HA-26](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-26) y [HA-10](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-10), garantizando tiempos de respuesta adecuados para clientes y vendedores en operaciones sensibles.
 
