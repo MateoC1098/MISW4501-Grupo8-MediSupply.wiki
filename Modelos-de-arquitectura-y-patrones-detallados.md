@@ -61,7 +61,7 @@ flowchart TB
   NoteGCP[Despliegue en GCP  Cloud Run - servicios - Cloud Load Balancing   Pub/Sub - mensajería]:::note
   APIGW -. Referencia .- NoteGCP
 ```
-<imgalt="image" src="https://github.com/user-attachments/assets/82c0b8ab-f9a9-4b2a-b13f-e1111e269bf3" />
+<img alt="image" src="https://github.com/user-attachments/assets/82c0b8ab-f9a9-4b2a-b13f-e1111e269bf3" />
 
 
 ***
