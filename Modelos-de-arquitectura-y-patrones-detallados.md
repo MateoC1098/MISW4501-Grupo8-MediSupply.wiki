@@ -373,7 +373,7 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Detalle de la arquitectura
 
-### 1. Latencia
+## 1. Latencia
 La latencia en MediSupply se gestiona mediante el uso de caché en los componentes críticos (Inventario y Pedidos) y el desacoplamiento de operaciones pesadas a través de colas de mensajería. Estas decisiones buscan cumplir de manera explícita con las historias de arquitectura MISW-86, MISW-93 y MISW-116, garantizando tiempos de respuesta adecuados para clientes y vendedores en operaciones sensibles.
 
 El microservicio de Inventario es responsable de consultas de disponibilidad, localización y detalle de productos. Para evitar que cada consulta implique un acceso a la base de datos transaccional, se implementa un caché en memoria (Redis) que almacena la información más solicitada. Cuando un cliente consulta el detalle de un producto (MISW-116) o un vendedor solicita su localización (MISW-93), la respuesta se entrega desde caché con un tiempo de acceso ≤ 200 ms, lo que permite mantener los límites de latencia establecidos (≤ 1 segundo y ≤ 2 segundos, respectivamente). La base de datos se consulta únicamente en caso de cache miss, y en esos escenarios la respuesta se añade al caché para futuras consultas.
@@ -384,7 +384,7 @@ Para operaciones de mayor complejidad, como la gestión completa de una orden (c
 
 Con esta arquitectura, la combinación de caché en Inventario y Pedidos junto con procesamiento asíncrono de órdenes permite compensar la latencia inherente de la comunicación entre microservicios y cumplir de forma explícita las historias de arquitectura de latencia, garantizando tiempos de respuesta dentro de los límites definidos en los escenarios de calidad.
 
-  #### 3. Seguridad
+## 3. Seguridad
 La seguridad de MediSupply se implementa en capas y comienza en el API Gateway, que actúa como único punto de entrada para clientes web y móviles. El gateway valida que cada solicitud lleve un token de acceso válido, aplica límites de tasa por IP y por usuario para frenar intentos de fuerza bruta y, en caso de anomalías o picos, rechaza la petición sin involucrar a los microservicios de negocio. Este primer filtro reduce la superficie de ataque y asegura que solo tráfico autenticado y dentro de umbrales llegue al backend.
 
 El servicio de Autenticación (NestJS) es responsable del inicio y cierre de sesión, así como de la emisión y validación de tokens. Las credenciales se almacenan con hash fuerte y comparación constante. Para cumplir la HA MISW-117 (solo credenciales válidas el 100% de las veces), el servicio controla intentos fallidos por usuario en una ventana de tiempo; al quinto intento fallido en quince minutos marca la cuenta como bloqueada y no vuelve a emitir tokens hasta que un administrador intervenga o expire el bloqueo. Paralelamente, el gateway mantiene el rate-limit por IP/usuario, de modo que la contención de ataques se ejerce tanto en el borde como en el núcleo de autenticación. Los tokens incluyen los claims necesarios (identidad del usuario, rol, estado de la cuenta y tiempos de emisión/expiración) y están firmados para impedir alteraciones.
