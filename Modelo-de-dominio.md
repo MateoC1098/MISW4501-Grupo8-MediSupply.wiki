@@ -207,7 +207,7 @@ classDiagram
     Ruta "0..*" -- "1" Vehiculo : usa
 ```
 
-# Modelo de Dominio — MediSupply
+# Modelo de Dominio
 
 ## Resumen general
 Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Auditoría**, **Clientes & Ventas**, **Catálogo & Inventario** y **Logística**. Las entidades se definen para:
