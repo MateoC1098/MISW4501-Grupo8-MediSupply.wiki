@@ -77,41 +77,61 @@ classDiagram
       +rol: string
       +autenticar()
     }
+
     class Rol {
       +id: UUID
       +nombre: string
       +descripcion: string
     }
+
     class Permiso {
       +id: UUID
       +codigo: string
       +descripcion: string
     }
+
     class Administrador {
       +desactivarUsuario()
       +cambiarRol()
       +editarUsuario()
     }
+
     class Auditoria {
       +id: UUID
       +actorId: UUID
       +accion: string
-      +recurso: string
-      +recursoId: UUID
-      +estadoAntes: string
-      +estadoDespues: string
+      +ubicacionActor: string
       +timestamp: datetime
     }
 
-    
+    class EncargadoInventario {
+      +gestionarInventario()
+      +asignarLote()
+      +generarAlertaStock()
+      +coordinarEntrega()
+    }
 
+    %% ===== Geografía =====
+    class Pais {
+      +id: UUID
+      +codigoISO: string
+      +nombre: string
+      +moneda: string
+      +simboloMoneda: string
+      +zonaHoraria: string
+      +idiomaOficial: string
+      +reguladorSanitario: string
+    }
+
+    %% ===== Clientes y ventas =====
     class Cliente {
       +id: UUID
       +nombre: string
       +tipoInstitucion: string
-      +pais: string
+      +clasificacion: string
+      +responsableContacto: string
     }
-    
+
     class Vendedor {
       +id: UUID
       +nombre: string
@@ -120,42 +140,73 @@ classDiagram
       +registrarVisita()
       +registrarPedido()
     }
+
     class Visita {
       +id: UUID
       +fecha: date
-      +observaciones: string
+      +estado: VisitaEstado
+      +comentarios: string
+      +geolocalizacion: string
       +registrarEvidencia()
     }
 
-    %% ===== Proveedores / Inventario / Productos =====
+    class VisitaEstado {
+      <<enumeration>>
+      PROGRAMADA
+      REALIZADA
+      CANCELADA
+      REPROGRAMADA
+    }
+
+    %% ===== Proveedores / Productos =====
     class Proveedor {
       +id: UUID
       +nombre: string
-      +pais: string
+      +contacto: string
     }
-    class Producto {
+
+    class ProductoGlobal {
       <<abstract>>
       +id: UUID
+      +sku: string
       +nombre: string
       +descripcion: string
-      +sku: string
     }
+
     class Medicamento {
       +formaFarmaceutica: string
       +concentracion: string
-      +requiereCadenaFrio: boolean
+      +principioActivo: string
     }
+
+    class InsumoMedico {
+      +material: string
+      +esteril: boolean
+      +usoUnico: boolean
+    }
+
     class EquipoMedico {
       +marca: string
       +modelo: string
-      +numeroSerie: string
-      +garantiaMeses: int
+      +vidaUtil: int
+      +requiereMantenimiento: boolean
     }
-    class InsumoMedico {
-      +material: string
-      +medidaOTalla: string
-      +esteril: boolean
+
+    class ProductoRegional {
+      +id: UUID
+      +precio: float
+      +moneda: string
+      +disponible: boolean
+      +estadoRegistroSanitario: string
     }
+
+    class Regulacion {
+      +id: UUID
+      +nombre: string
+      +descripcion: string
+      +tipoNorma: string
+    }
+
     class CondicionAlmacenamiento {
       +id: UUID
       +temperaturaMin: float
@@ -164,37 +215,58 @@ classDiagram
       +humedadMax: float
       +otrasCondiciones: string
     }
+
     class Lote {
       +id: UUID
       +numero: string
       +fechaVencimiento: date
-      +cantidadInicial: int
       +cantidadDisponible: int
-      +generarAlertaVencimiento()
+      +estado: string
     }
+
     class Bodega {
       +id: UUID
       +nombre: string
       +ubicacion: string
       +capacidad: int
+      +responsable: string
     }
+
     class Inventario {
       +id: UUID
       +cantidadDisponible: int
       +reservado: int
       +puntoReorden: int
-      +ubicacionInterna: string
-      +fechaUltimoConteo: date
+      +fechaUltimoMovimiento: date
     }
 
     %% ===== Órdenes y logística =====
     class Pedido {
       +id: UUID
       +fecha: date
-      +estado: string
+      +estado: PedidoEstado
+      +prioridad: string
+      +tipoPago: string
+      +observaciones: string
       +registrarEntrega()
       +registrarDevolucion()
       +consultarEstado()
+    }
+
+    class PedidoEstado {
+      <<enumeration>>
+      CREADO
+      EN_PROCESO
+      COMPLETADO
+      CANCELADO
+    }
+
+    class ItemPedido {
+      +id: UUID
+      +cantidad: int
+      +precioUnitario: float
+      +descuentoAplicado: float
+      +loteAsignado: UUID
     }
 
     class Direccion {
@@ -203,77 +275,105 @@ classDiagram
       +linea1: string
       +ciudad: string
       +estadoProvincia: string
-      +pais: string
       +codigoPostal: string
       +lat: float
       +lon: float
-      +uso: string
       +esPrincipal: boolean
     }
 
     class Entrega {
       +id: UUID
-      +estado: string
+      +estado: EntregaEstado
       +fechaEstimada: date
       +fechaEntrega: date
-      +monitorearVehiculo()
+      +evidenciaFotografica: string[]
+      +firmaDigital: string
     }
+
+    class EntregaEstado {
+      <<enumeration>>
+      PROGRAMADA
+      EN_RUTA
+      ENTREGADA
+      FALLIDA
+      DEVUELTA
+    }
+
     class Ruta {
       +id: UUID
       +codigo: string
       +fecha: date
       +estado: string
-      +trayectoria: string
-      +inicioLat: float
-      +inicioLon: float
-      +finLat: float
-      +finLon: float
-      +asignarVehiculo()
-      +calcularItinerario()
+      +tiempoEstimado: float
+      +distanciaTotal: float
     }
+
+    class Ubicacion {
+      +id: UUID
+      +lat: float
+      +lon: float
+      +timestamp: datetime
+    }
+
     class Vehiculo {
       +id: UUID
       +placa: string
       +tipo: string
-      +ubicacion: string
+      +capacidadVolumen: float
+      +capacidadPeso: float
       +cadenaFrio: boolean
-      +monitorearUbicacion()
+      +ubicacionActual: Ubicacion
     }
 
     %% ===== Herencias =====
     Usuario <|-- Cliente
     Usuario <|-- Vendedor
     Usuario <|-- Administrador
-    Producto <|-- Medicamento
-    Producto <|-- EquipoMedico
-    Producto <|-- InsumoMedico
+    Usuario <|-- EncargadoInventario
+
+    ProductoGlobal <|-- Medicamento
+    ProductoGlobal <|-- InsumoMedico
+    ProductoGlobal <|-- EquipoMedico
 
     %% ===== Relaciones =====
     Usuario "1" -- "0..*" Auditoria : registra
     Usuario "0..*" -- "0..*" Rol
     Rol "0..*" -- "0..*" Permiso
 
-    Proveedor "0..*" -- "0..*" Producto : ofrece
-    Producto "0..*" -- "1" CondicionAlmacenamiento : requiere
-    Producto "1" -- "0..*" Lote : tiene
-    Bodega  "1" -- "0..*" Lote : contiene
-    Bodega  "1" -- "0..*" Inventario : gestiona
-    Producto "1" -- "0..*" Inventario : stock
-    Inventario "1" -- "0..*" Lote : por_lote
-
-    %% Direccion solo ligada a Cliente y Pedido
-
-    Entrega  "1" -- "1"   Direccion : entrega_en
+    Proveedor "1" -- "0..*" ProductoGlobal : suministra
+    ProductoGlobal "1" -- "0..*" ProductoRegional : variante
+    ProductoRegional "1" -- "0..*" Regulacion : cumple
+    ProductoRegional "1" -- "0..*" Lote : tiene
+    ProductoRegional "1" -- "1" CondicionAlmacenamiento : requiere
+    ProductoRegional "1" -- "0..*" Inventario : stock
+    Bodega "1" -- "0..*" Inventario : gestiona
 
     Cliente "1" -- "0..*" Pedido : realiza
-    Vendedor "1" -- "0..*" Cliente : atiende
-    Vendedor "1" -- "0..*" Visita : realiza
-    Visita "1" -- "0..1" Pedido : puede_generar
-
-    Pedido "0..*" -- "0..*" Inventario : reserva/consume
+    Pedido "1" -- "1..*" ItemPedido : contiene
+    ItemPedido "1" -- "1" ProductoRegional : referencia
     Pedido "1" -- "1" Entrega : tiene
+    Entrega "1" -- "1" Direccion : entrega_en
+
+    Vendedor o-- Cliente : atiende
+    Vendedor -- Visita : realiza
+    Visita *-- Cliente : asociada_a
+    Visita -- Pedido : puede_generar
+
     Entrega "0..*" -- "1" Ruta : sigue
+    Ruta "0..*" -- "0..*" Ubicacion : trayectoria
     Ruta "0..*" -- "1" Vehiculo : usa
+
+    Pedido --> PedidoEstado
+    Visita --> VisitaEstado
+    Entrega --> EntregaEstado
+
+    %% ===== Relaciones con Pais =====
+    Pais "1" -- "0..*" Cliente : pertenece_a
+    Pais "1" -- "0..*" Vendedor : trabaja_en
+    Pais "1" -- "0..*" ProductoRegional : regula
+    Pais "1" -- "0..*" Regulacion : aplica
+    Pais "1" -- "0..*" Bodega : ubicada_en
+    Pais "1" -- "0..*" EncargadoInventario : gestiona
 ```
 ## Resumen general
 Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Auditoría**, **Clientes & Ventas**, **Catálogo & Inventario** y **Logística**. Las entidades se definen para:
