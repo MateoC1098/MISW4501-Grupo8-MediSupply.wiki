@@ -30,8 +30,8 @@ end
 
 NOTE["Estilos, Patrones y Tacticas:<br/>• Microservicio dedicado de perfiles<br/>• Control de acceso central en Gateway<br/>• Conectividad privada a datos"]:::note
 
-Staff -->|HTTPS backoffice| EDGE
-EDGE -->|HTTPS backoffice| APIGW
+Staff -->|HTTPS| EDGE
+EDGE -->|HTTPS| APIGW
 APIGW -->|Verifica rol admin| AUTH_API
 APIGW -->|Mantencion de roles| PERF_API
 PERF_API --> PERF_GCOL
