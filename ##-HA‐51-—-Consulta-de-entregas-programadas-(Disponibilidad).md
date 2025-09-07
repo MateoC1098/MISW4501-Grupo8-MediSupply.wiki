@@ -1,4 +1,4 @@
-# [HA-51/ Consulta de entregas programadas](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-51)
+# [JIRA HA-51/ Consulta de entregas programadas](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-51) 
 
 La consulta entra por Cloud Load Balancing → API Gateway y llega al microservicio Pedidos en Cloud Run (con min instances ≥2). Las lecturas se sirven primero desde el Adaptador de caché. Las actualizaciones de estado llegan asíncronamente por Pub/Sub, fuera del camino crítico de lectura.
 Visibles: Microservicios (Cloud Run), API Gateway, Load Balancer, cache (Memorystore/adapter), Cloud SQL primaria + réplica, VPC Access, Pub/Sub.
