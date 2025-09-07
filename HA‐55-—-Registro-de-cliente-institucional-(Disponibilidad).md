@@ -1,7 +1,7 @@
 # [JIRA - HA-55 / Registro de cliente institucional (Disponibilidad)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-55)
 
-El registro se atiende vía Apigee y se procesa en Perfiles (Cloud Run, ≥2 instancias). Autenticación valida identidad/roles antes de crear el cliente. La persistencia usa Cloud SQL; validaciones/lecturas pueden ir a la réplica para no bloquear escrituras. La disponibilidad proviene del desacoplo por microservicio, autoscaling y réplica multi-zona.
-Visibles: Microservicios (Autenticación, Perfiles), API Gateway con auth/rate-limit, Cloud SQL primaria + réplica, VPC Access, LB.
+El registro se atiende vía API GATEWAY y se procesa en Perfiles (Cloud Run, ≥2 instancias). Autenticación valida identidad/roles antes de crear el cliente. La persistencia usa Cloud SQL; validaciones/lecturas pueden ir a la réplica para no bloquear escrituras. La disponibilidad proviene del desacoplo por microservicio, autoscaling y réplica multi-zona.
+Visibles: Microservicios (Autenticación, Perfiles), API Gateway con auth/rate-limit, Cloud SQL primaria + réplica, LB.
 
 ```mermaid
 flowchart LR
