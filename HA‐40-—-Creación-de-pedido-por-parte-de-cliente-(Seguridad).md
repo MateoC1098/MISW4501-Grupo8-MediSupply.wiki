@@ -1,4 +1,4 @@
-#[JIRA HA-40 - Creación de pedido por parte de cliente (Seguridad)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-40)
+# [JIRA HA-40 - Creación de pedido por parte de cliente (Seguridad)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-40)
 
 El flujo Crear Pedido está protegido en el borde por Apigee (TLS, rate-limit, verificación de token/rol). Ventas (Orquestador) consulta Inventarios (gRPC/REST) y registra el evento en Outbox para publicarlo a Pub/Sub; Pedidos consume y persiste por VPC Access a Cloud SQL sin exposición pública. Esto minimiza la superficie, mantiene principio de menor exposición y asegura propagación confiable del estado.
 Visibles: API Gateway con controles, Orquestador (Ventas), Outbox → Pub/Sub, Pedidos consumidor, VPC Access, Cloud SQL privado.
