@@ -27,7 +27,7 @@ User -->|HTTPS| EDGE
 EDGE -->|HTTPS| APIGW
 APIGW -->|REST| PED_API
 PED_API -->|Lecturas| PED_CACHE
-PED_API -->|Lecturas read-only| DB_REPLICA
+PED_API -->|Lecturas - escrituras| DB_REPLICA
 
 %% Eventos que actualizan estados (no en el camino crítico de lectura)
 PUBSUB -.->|Actualizaciones de estado - asíncrono | PED_API
