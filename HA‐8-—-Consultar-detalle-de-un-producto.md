@@ -4,27 +4,33 @@ Desde el portal de trabajadores, el API GATEWAY enruta a Inventarios. Se sirve p
 Visibles: API Gateway, Inventarios con cache, Memorystore, Cloud SQL privado, VPC Access.
 
 ```mermaid
-@startuml
-title HA-8 — Consultar detalle de un producto (Latencia)
+flowchart LR
+%% HA-8 — Consultar detalle de un producto - Latencia
 
-actor "Trabajador PDV" as Staff
-[API Gateway] as APIGW
-package "Inventarios (MS) — Cloud Run" as MS_INV {
-  [API Inventario] as INV_API
-  [Producto] as INV_PROD
-  [Adaptador cache] as INV_CACHE
-}
-rectangle "Memorystore (Redis)" as REDIS
-database "Cloud SQL (privado)" as DB
-cloud "Cloud Load Balancing + Cloud DNS" as EDGE
+classDef cloud fill:#eef,stroke:#5B8DEF,stroke-width:1px;
+classDef db fill:#e8f6e8,stroke:#2b8a3e,stroke-width:1px;
+classDef cache fill:#f0f4ff,stroke:#4c6ef5,stroke-width:1px;
 
-Staff --> EDGE : HTTPS (app web)
-EDGE --> APIGW : HTTPS
-APIGW --> INV_API : REST
-INV_API --> INV_CACHE : Lectura
-INV_CACHE --> REDIS : Cache
-INV_API --> INV_PROD : Consulta producto
-INV_PROD --> DB : Lectura
+Staff[[Trabajador PDV]]
+EDGE[[Cloud Load Balancing + Cloud DNS]]:::cloud
+APIGW[API Gateway]
 
-@enduml
+subgraph MS_INV[Inventarios MS — Cloud Run]
+  direction TB
+  INV_API[API Inventario]
+  INV_PROD[Producto]
+  INV_CACHE[Adaptador cache]
+end
+
+REDIS[Memorystore Redis]:::cache
+DB[Cloud SQL privado]:::db
+
+Staff -->|HTTPS app web| EDGE
+EDGE -->|HTTPS| APIGW
+APIGW -->|REST| INV_API
+INV_API -->|Lectura| INV_CACHE
+INV_CACHE -->|Cache| REDIS
+INV_API -->|Consulta producto| INV_PROD
+INV_PROD -->|Lectura| DB
+
 ```
