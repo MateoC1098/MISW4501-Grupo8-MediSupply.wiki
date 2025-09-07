@@ -541,7 +541,7 @@ Este modelo organiza el negocio en cinco dominios: **Identidad & Acceso**, **Aud
 
 # Modelo de despliegue
 
-<img alt="Diagramas-de-Despliegue-Semana4" src="https://github.com/user-attachments/assets/16dff7bd-06fa-4686-b84e-957c2109d315" />
+<img alt="Diagramas-de-Despliegue-Semana5" src="https://github.com/user-attachments/assets/66ffe8eb-2ef8-4ff0-b34c-b252847b306d" />
 
 
 El diagrama de despliegue se evidencia la arquitectura de **microservicios** y **event‑driven** definida en el diagrama de componentes, utilizando servicios nativos de **Google Cloud Platform (GCP)**:
