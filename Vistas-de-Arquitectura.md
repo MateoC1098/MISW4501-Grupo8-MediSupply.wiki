@@ -1,3 +1,5 @@
+## HA-51 — Consulta de entregas programadas (Disponibilidad)
+
 ```mermaid
 flowchart LR
 %% HA-51 — Consulta de entregas programadas (Disponibilidad)
