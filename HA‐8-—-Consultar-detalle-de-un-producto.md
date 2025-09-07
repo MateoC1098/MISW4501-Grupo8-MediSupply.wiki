@@ -11,7 +11,7 @@ classDef cloud fill:#eef,stroke:#5B8DEF,stroke-width:1px;
 classDef db fill:#e8f6e8,stroke:#2b8a3e,stroke-width:1px;
 classDef cache fill:#f0f4ff,stroke:#4c6ef5,stroke-width:1px;
 
-Staff[[Trabajador PDV]]
+Staff[[Cliente]]
 EDGE[[Cloud Load Balancing + Cloud DNS]]:::cloud
 APIGW[API Gateway]
 
