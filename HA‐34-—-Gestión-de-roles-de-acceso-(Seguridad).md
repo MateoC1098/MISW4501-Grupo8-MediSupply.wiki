@@ -1,7 +1,7 @@
 # [JIRA - HA-34 — Gestión de roles de acceso (Seguridad)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-34)
 
 El cliente entra por API GATEWAY, que exige credenciales/rol admin; luego Perfiles gestiona colaboradores/roles. Separar Autenticación y Perfiles (microservicios) permite gobernanza clara y despliegue independiente de políticas.
-Visibles: API Gateway (auth/routing), Perfiles (Gestión de colaboradores), Autenticación, Cloud SQL privado, VPC Access.
+Visibles: API Gateway (auth/routing), Perfiles (Gestión de colaboradores), Autenticación.
 
 ```mermaid
 flowchart TB
