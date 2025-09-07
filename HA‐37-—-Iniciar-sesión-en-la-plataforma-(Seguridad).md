@@ -1,4 +1,4 @@
-[JIRA - HA-37 — Iniciar sesión en la plataforma (Seguridad)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-37)
+# [JIRA - HA-37 — Iniciar sesión en la plataforma (Seguridad)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-37)
 
 El login termina TLS en Load Balancer, pasa por API GATEWAY (rate-limit, validación de flujo), y Autenticación verifica credenciales y Roles. La información de sesión/usuario se accede por VPC Access a Cloud SQL. El patrón de borde seguro + servicio dedicado limita el blast-radius y estandariza controles.
 Visibles: Load Balancer, API Gateway (auth/rate-limit), Autenticación/ Roles, VPC Access, Cloud SQL.
