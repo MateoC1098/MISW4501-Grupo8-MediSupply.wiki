@@ -1,4 +1,4 @@
-[JIRA - HA-10 — Consultar detalle de producto (cliente) (Latencia)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-10)
+# [JIRA - HA-10 — Consultar detalle de producto (cliente) (Latencia)](https://uniandes-grupo-8-proyecto-final.atlassian.net/browse/HA-10)
 
 El detalle de producto se atiende en Inventarios (Cloud Run), priorizando caché para lecturas de catálogo y usando Cloud SQL por VPC Access cuando sea necesario. Autoscaling y caché reducen latencia percibida desde clientes móviles.
 Visibles: API Gateway, Inventarios con Adaptador cache, Memorystore, Cloud SQL privado, VPC Access.
